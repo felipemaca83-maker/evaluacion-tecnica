@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+
+ext {
+    karateVersion = "1.2.0.RC3"
+    cucumberReportVersion = "5.6.1"
+    lombokVersion = '1.18.26'
+}
+
+sourceCompatibility = JavaVersion.VERSION_17
+targetCompatibility = JavaVersion.VERSION_17
+
+dependencies {
+    testImplementation "com.intuit.karate:karate-junit5:${karateVersion}"
+
+    testImplementation "net.masterthought:cucumber-reporting:${cucumberReportVersion}"
+
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    testImplementation 'org.bouncycastle:bcpkix-jdk18on:1.77'
+    testImplementation 'com.github.javafaker:javafaker:1.0.2'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.20.0'
+    testImplementation 'io.github.bonigarcia:webdrivermanager:5.8.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testImplementation 'io.cucumber:cucumber-java:7.15.0'
+    testImplementation 'io.cucumber:cucumber-junit:7.15.0'
+    testImplementation 'org.junit.platform:junit-platform-suite-engine:1.10.0'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.15.0'
+}
+
+test {
+    useJUnitPlatform()
+}
